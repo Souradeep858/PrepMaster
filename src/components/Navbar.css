@@ -1,0 +1,53 @@
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  /* background-color: #1e293b; */
+  /* background: linear-gradient(to right, #1e3a8a, #2563eb); */
+  background-image: url(../assests/Evening\ Night.jpg);
+      background-size: cover; 
+  
+  color: black;
+  box-sizing: border-box;
+  /* border-radius: 6px; */
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  padding-left: 10px;
+  cursor: pointer;
+  color: black;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  /* justify-content: space-between; */
+  /* color: black; */
+}
+
+.link {
+  text-decoration: none;
+  color: black;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.link:hover {
+  color: #38bdf8;
+}
+
+.link.active {
+  color: #01090c;
+  /* border-bottom: 2px solid #38bdf8; */
+  padding-bottom: 3px;
+  text-decoration: none;
+}
+
+/* .nav-bar{
+    width:100%;
+} */

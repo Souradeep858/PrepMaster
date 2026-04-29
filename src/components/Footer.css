@@ -1,0 +1,65 @@
+.footer {
+  margin-top: 60px;
+  padding: 40px 0 20px;
+
+  /* background: rgba(255, 255, 255, 0.25); */
+  backdrop-filter: blur(16px);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+   background-image: url(../assests/Evening\ Night.jpg);
+      background-size: cover; 
+}
+
+.footer-container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 220px;
+  text-align: center;
+}
+
+.footer-logo {
+  color: black;
+  margin-bottom: 10px;
+}
+
+.footer-section p {
+  color:white;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.footer-section h3 {
+  margin-bottom: 10px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section li {
+  margin: 6px 0;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer-section li:hover {
+  color: #2563eb;
+  transform: translateX(4px);
+}
+.footer-bottom {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color:white;
+}
