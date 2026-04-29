@@ -63,3 +63,12 @@
   font-size: 14px;
   color:white;
 }
+.footer a {
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #38bdf8;
+}

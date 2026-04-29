@@ -58,7 +58,14 @@ const [selectedConcept, setSelectedConcept] = useState(null);
         <p className="subtitle">
           Flip cards, test memory, and revise concepts quickly
         </p>
-
+        <div className="guide-box">
+        <h3>How it works</h3>
+        <ul>
+          <li>Click on the card to reveal the answer</li>
+          <li>Then mark whether you knew it or not</li>
+          <li>Track your progress and improve</li>
+        </ul>
+      </div>
         <div className="setup-box">
           <p className="label">Choose Topic</p>
 

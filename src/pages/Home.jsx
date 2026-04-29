@@ -1,11 +1,49 @@
+import { useState } from "react";
 import "./Home.css";
 import SectionCard from "../components/SectionCard";
 
 function Home() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const [contact, setContact] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const [sent, setSent] = useState(false);
+
+  const handleSubscribe = () => {
+    if (!email) {
+      alert("Please enter your email");
+      return;
+    }
+
+    setSubscribed(true);
+    setEmail("");
+  };
+
+  const handleContactSubmit = () => {
+    const { name, email, message } = contact;
+
+    if (!name || !email || !message) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    setSent(true);
+
+    setContact({
+      name: "",
+      email: "",
+      message: "",
+    });
+  };
+
   return (
     <div className="home-container">
 
-      {/* 🔷 Intro Section */}
       <div className="intro-card">
         <h1>What is PrepMaster?</h1>
         <p>
@@ -19,71 +57,87 @@ function Home() {
         </p>
 
         <div className="intro-stats">
-          <div>
-            <h3>100+</h3>
-            <p>Questions</p>
-          </div>
-          <div>
-            <h3>3</h3>
-            <p>Core Topics</p>
-          </div>
-          <div>
-            <h3>∞</h3>
-            <p>Practice</p>
-          </div>
+          <div><h3>100+</h3><p>Questions</p></div>
+          <div><h3>3</h3><p>Core Topics</p></div>
+          <div><h3>∞</h3><p>Practice</p></div>
         </div>
       </div>
 
-      {/* 🔷 Quiz Section */}
       <SectionCard
         title="Quiz Section Overview"
-        desc="Test your knowledge with structured quizzes designed to simulate real interview scenarios. Get instant feedback and improve your weak areas."
+        desc="Test your knowledge with structured quizzes designed to simulate real interview scenarios."
         route="/quiz"
       />
 
-      {/* 🔷 Practice Section */}
       <SectionCard
         title="Practice Questions Overview"
-        desc="Explore a curated collection of questions across React, JavaScript, and Algorithms. Strengthen your concepts through consistent practice."
+        desc="Explore curated questions across React, JavaScript, and Algorithms."
         route="/practice"
       />
 
-      {/* 🔷 Flashcards Section */}
       <SectionCard
         title="Flashcards Section Overview"
-        desc="Revise key concepts quickly with easy-to-use flashcards. Perfect for last-minute preparation and quick refresh sessions."
+        desc="Revise key concepts quickly with flashcards."
         route="/flashcards"
       />
 
-      {/* 🔷 Newsletter */}
       <div className="newsletter">
         <h2>Stay Updated</h2>
-        <p>
-          Get the latest questions, quizzes, and preparation tips delivered
-          straight to your inbox.
-        </p>
+        <p>Get latest questions and tips directly to your inbox.</p>
 
         <div className="newsletter-box">
-          <input type="email" placeholder="Enter your email" />
-          <button>Subscribe</button>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <button onClick={handleSubscribe}>Subscribe</button>
         </div>
+
+        {subscribed && (
+          <p className="success-msg">Subscribed successfully!</p>
+        )}
       </div>
-      {/* 🔷 Contact Section */}
-<div className="contact">
-  <h2>Contact Us</h2>
-  <p>
-    Have questions or suggestions? Feel free to reach out.
-  </p>
 
-  <div className="contact-box">
-    <input type="text" placeholder="Your Name" />
-    <input type="email" placeholder="Your Email" />
-    <textarea placeholder="Your Message"></textarea>
+      <div className="contact">
+        <h2>Contact Us</h2>
+        <p>Have questions or suggestions? Reach out.</p>
 
-    <button>Send Message</button>
-  </div>
-</div>
+        <div className="contact-box">
+          <input
+            type="text"
+            placeholder="Your Name"
+            value={contact.name}
+            onChange={(e) =>
+              setContact({ ...contact, name: e.target.value })
+            }
+          />
 
+          <input
+            type="email"
+            placeholder="Your Email"
+            value={contact.email}
+            onChange={(e) =>
+              setContact({ ...contact, email: e.target.value })
+            }
+          />
+
+          <textarea
+            placeholder="Your Message"
+            value={contact.message}
+            onChange={(e) =>
+              setContact({ ...contact, message: e.target.value })
+            }
+          ></textarea>
+
+          <button onClick={handleContactSubmit}>Send Message</button>
+        </div>
+
+        {sent && (
+          <p className="success-msg"> Message sent successfully!</p>
+        )}
+      </div>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import Flashcards from "./pages/Flashcards";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
-
+import Privacy from "./pages/Privacy";
 
 
 function App() {
@@ -19,6 +19,10 @@ function App() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/practice" element={<Practice />} />
         <Route path="/flashcards" element={<Flashcards />} />
+        <Route path="/privacy" element={<Privacy />} />
+
+        <Route path="/about" element={<Home />} />
+<Route path="/contact" element={<Home />} />
       </Routes>
            <BackToTop />
             <Footer />
